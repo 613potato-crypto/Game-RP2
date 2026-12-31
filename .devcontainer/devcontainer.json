@@ -1,0 +1,13 @@
+{
+  "name": "game-dev",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": { "webPort": "6081" }
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": { "label": "Game desktop" }
+  },
+  "postCreateCommand": "curl -fsSL -o /tmp/selkies.deb https://github.com/selkies-project/selkies/releases/download/2.3.1/selkies-2.3.1-amd64.deb && sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y /tmp/selkies.deb",
+  "postStartCommand": "sleep 5 && DISPLAY=:1 SELKIES_BASIC_AUTH_PASSWORD=vscode setsid selkies --port=6080 --enable-https=false --enable-basic-auth=true --basic-auth-user=user > /tmp/selkies.log 2>&1 &"
+}
